@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SignIn</title>
+    <style>
+        body {
+       margin: 0;
+       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+       background: linear-gradient(to right, #e0eafc, #cfdef3);
+       display: flex;
+       justify-content: center;
+       align-items: center;
+       height: 100vh;
+   }
+
+   .form-container {
+       text-align: center;
+       background-color: white;
+       padding: 40px;
+       border-radius: 12px;
+       box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+   }
+
+      .outer-wrapper {
+     position: relative;
+     padding: 8px;
+     border-radius: 16px;
+     background: linear-gradient(90deg, orange,
+       yellow,
+       green,
+       red,
+       cyan,
+       blue,
+       violet,
+       red);
+     background-size: 600% 600%;
+     animation: ledRun 4s linear infinite;
+   }
+
+   @keyframes ledRun {
+     0% { background-position: 0% 50%; }
+     50% { background-position: 100% 50%; }
+     100% { background-position: 0% 50%; }
+   }
+
+   .content {
+     position: relative;
+     z-index: 2;
+   }
+
+   h2 {
+       margin-bottom: 30px;
+       color: #333;
+   }
+
+   .button {
+   padding: 12px 24px;
+   border: none;
+   border-radius: 12px;
+   background: rgba(0, 0, 0, 0.7);
+   color: orange;
+   backdrop-filter: blur(10px);
+   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+   font-size: 16px;
+   cursor: pointer;
+   transition: all 0.3s ease;
+ }
+
+ .button:hover {
+   background: rgba(255, 255, 255, 0.4);
+   transform: scale(1.05);
+   color: blue;
+ }
+
+   a {
+       text-decoration: none;
+   }
+    </style>
+</head>
+<body>
+<div class="outer-wrapper">
+<div class="form-container">
+    <h2>Set Login Credentials</h2>
+    <form action="http://localhost:8080/public/courses/save_user" method="post">
+        <div class="input-group">
+            <label for="username">Username :</label>
+            <input type="text" name="username" required>
+        </div>
+        <div class="input-group">
+            <label for="password">Password :</label>
+            <input type="password" name="password" required>
+        </div>
+        <div class="input-group">
+            <label for="roll">Role :</label>
+            <input type="text" name="roll" value="USER" readonly>
+        </div>
+        <button type="submit">Create Account</button>
+    </form>
+</div>
+</div>
+</body>
+</html>

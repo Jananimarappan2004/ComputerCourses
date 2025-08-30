@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Courses</title>
+</head>
+<style>
+    /* Reset and base styles */
+    * {
+        box-sizing: border-box;
+        font-family: 'Roboto', sans-serif;
+    }
+
+    body {
+        background: linear-gradient(to right, #0cb1cbc3, #2507e4);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    /* Form container */
+    form {
+        background-color: #fff;
+        padding: 35px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        width: 400px;
+    }
+
+    /* Label styling */
+    label {
+        font-weight: bold;
+        margin-top: 20px;
+        display: block;
+        color: #333;
+    }
+
+    /* Input and select styling */
+    input[type="text"],
+    input[type="email"],
+    select {
+        width: 100%;
+        padding: 10px 12px;
+        margin-top: 8px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 15px;
+        transition: border 0.3s;
+    }
+
+    /*
+ Button styling */
+    button {
+        margin-top: 25px;
+        width: 100%;
+        padding: 12px;
+        background-color: #0077cc;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+
+    button:hover {
+        background-color: #005fa3;
+    }
+</style>
+
+<body>
+    <form id="courseForm" action="/admin/addCourses" method="post">
+        <center>
+            <h2>Hi, Welcome 🎉</h2>
+        </center>
+        <label for="courseId">Enter the Course Id : </label>
+        <input type="text" id="courseId" name="courseId" placeholder="CR001">
+        <label for="courseDurationHrs">Enter Course DurationHrs : </label>
+        <input type="number" id="courseDurationHrs" name="courseDurationHrs">
+        <label for="courseName">Enter course Name : </label>
+        <input type="text" id="courseName" name="courseName">
+        <label for="traineeName">Enter Trainee Name : </label>
+        <input type="text" id="traineeName" name="traineeName">
+        <br>
+        <br>
+        <button type="submit">Submit</button>
+    </form>
+
+<script>
+    document.getElementById('courseForm').addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        const course = {
+            courseId: document.getElementById('courseId').value,
+            courseDurationHrs: parseInt(document.getElementById('courseDurationHrs').value),
+            courseName: document.getElementById('courseName').value,
+            traineeName: document.getElementById('traineeName').value
+        };
+
+       if (!course.courseId || !course.courseName || isNaN(course.courseDurationHrs)) {
+    alert("Please fill in all fields correctly.");
+    return;
+    }
+
+        fetch('http://localhost:8080/admin/addCourses', {
+            method: 'POST',
+             headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(course)
+        })
+            .then(response => response.text())
+            .then(data => alert(data))
+            .catch(error => alert("Error: " + error));
+    });
+          </script>
+</body>
+
+</html>

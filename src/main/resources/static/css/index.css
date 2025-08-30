@@ -1,0 +1,28 @@
+body{
+    font-family:'Times New Roman', Times, serif;
+    font-weight: 300;
+    background-image: url("Education\ img.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    font-style:normal;
+    color: white;
+    text-align: center;
+}
+button{
+    margin-top: 150px;
+    text-align: center;
+    height:65px;
+    stroke: width 20px;
+    background-color: grey;
+    color: white;
+    padding:20px;
+    border-radius: 10px;
+}
+button:hover{
+    height:75px;
+    box-shadow:blanchedalmond;
+    border-color: aqua;
+}
+h1{
+color: black;
+}

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Course</title>
+</head>
+<style>
+/* Reset and base styles */
+* {
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+
+body {
+    background: linear-gradient(to right, #0cb1cbc3, #2507e4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Form container */
+form {
+    background-color: #fff;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    width: 400px;
+}
+
+/* Label styling */
+label {
+    font-weight: bold;
+    margin-top: 20px;
+    display: block;
+    color: #333;
+}
+
+/* Input and select styling */
+input[type="text"],
+input[type="email"],
+select {
+    width: 100%;
+    padding: 10px 12px;
+    margin-top: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    transition: border 0.3s;
+}
+/*
+ Button styling */
+button {
+    margin-top: 25px;
+    width: 100%;
+    padding: 12px;
+    background-color: #0077cc;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #005fa3;
+}
+
+</style>
+<body>
+    <form id="registerForm" action="http://localhost:8080/registerCourse" method="post">
+        <h2>Hi, Welcome 🎉</h2>
+        <label for="name">Enter your Name : </label>
+        <input type="text" id="name" name="name" placeholder="eg. Janani M">
+        <label for="email">Enter your e-mail : </label>
+        <input type="email" id="email" name="email" placeholder="abc@gmail.com">
+        <label for="courseId">CourseId : </label>
+        <input type="text" id="courseId" name="courseId" placeholder="eg. CR00xxx">
+        <label for="courseEnrolled">Choose your course to educate : </label>
+        <select id="course" name="courseEnrolled">
+            <option value="AI">AI</option>
+            <option value="Algorithm">Algorithm</option>
+            <option value="C">C</option>
+            <option value="C++">C++</option>
+            <option value="Collections">Collections</option>
+            <option value="Core Java">Core Java</option>
+            <option value="DBMS">DBMS</option>
+            <option value="DSA">DSA</option>
+            <option value="Django">Django</option>
+            <option value="Frontend">Frontend</option>
+            <option value="Full Stack">Full Stack</option>
+            <option value="Java basics">Java basics</option>
+            <option value="Machine Learning">Machine Learning</option>
+            <option value="Operating System">Operating System</option>
+            <option value="Php">Php</option>
+            <option value="Python">Python</option>
+            <option value="Robotics">Robotics</option>
+            <option value="Software Testing">Software Testing</option>
+            <option value="Spring">Spring</option>
+            <option value="Spring boot">Spring boot</option>
+            <option value="Spring security">Spring security</option>
+            <option value="Sql">Sql</option>
+        </select>
+            <br>
+
+            <br>
+            <button type="submit">Submit</button>
+    </form>
+
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const courseId = document.getElementById('courseId').value.trim();
+            const courseEnrolled = document.getElementById('course').value;
+
+           if (!name || !email || !courseId ) {
+        alert("Please fill in all fields correctly.");
+        return;
+        }
+
+           const formData = new URLSearchParams();
+           formData.append('name', name);
+           formData.append('email', email);
+            formData.append('courseId', courseId);
+           formData.append('courseEnrolled', courseEnrolled);
+
+            fetch('http://localhost:8080/registerCourse', {
+                method: 'POST',
+                 headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: formData.toString()
+            })
+                .then(response => {
+            if (!response.ok) {
+                throw new Error("Server responded with status " + response.status);
+            }
+            return response.text();
+        })
+        .then(data => {
+            alert(data);
+            // Optionally reset the form
+            document.getElementById('registerForm').reset();
+        })
+        .catch(error => {
+            alert("Error: " + error.message);
+        });
+        });
+    </script>
+</body>
+</html>

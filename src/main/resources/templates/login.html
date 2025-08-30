@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+           font-family: Arial, sans-serif;
+           background: linear-gradient(to right, #00c6ff, #0072ff);
+           display: flex;
+           justify-content: center;
+           align-items: center;
+           height: 100vh;
+           margin: 0;
+       }
+       .card {
+           background-color: #ffffff;
+           border-radius: 20px;
+           box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+           padding: 40px;
+           width: 300px;
+           text-align: center;
+       }
+       .card h2 {
+           color: #004080;
+           margin-bottom: 25px;
+       }
+       .card label {
+           display: block;
+           text-align: left;
+           margin-bottom: 5px;
+           font-weight: bold;
+           color: #004080;
+       }
+       .card input {
+           width: 100%;
+           padding: 10px;
+           margin-bottom: 20px;
+           border-radius: 8px;
+           border: 1px solid #004080;
+           box-sizing: border-box;
+       }
+       .checkbox-container {
+   display: flex;
+   align-items: center;
+   gap: 10px;
+   margin-bottom: 20px;
+   text-align: left;
+}
+select {
+   width: 100%;
+   padding: 10px;
+   margin-bottom: 20px;
+   border-radius: 8px;
+   border: 1px solid #004080;
+   box-sizing: border-box;
+}
+
+
+/* Hide the default checkbox */
+.checkbox-container input[type="checkbox"] {
+   appearance: none;
+   width: 20px;
+   height: 20px;
+   border: 2px solid #004080;
+   border-radius: 5px;
+   position: relative;
+   cursor: pointer;
+   outline: none;
+}
+
+/* Add a checkmark when checked */
+.checkbox-container input[type="checkbox"]:checked::after {
+   content: '';
+   position: absolute;
+   width: 6px;
+   height: 12px;
+   border: solid white;
+   border-width: 0 3px 3px 0;
+   transform: rotate(45deg);
+   top: 1px;
+   left: 6px;
+   background-color: transparent;
+}
+
+/* Background color when checked */
+.checkbox-container input[type="checkbox"]:checked {
+   background-color: #004080;
+   border-color: #004080;
+}
+
+/* Label style */
+.checkbox-container label {
+   font-weight: bold;
+   color: #004080;
+   cursor: pointer;
+}
+       .card button {
+           width: 100%;
+           padding: 12px;
+           background-color: #004080;
+           color: white;
+           border: none;
+           border-radius: 8px;
+           cursor: pointer;
+           font-size: 16px;
+       }
+       .card button:hover {
+           background-color: #0066cc;
+       }
+        .header {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+}
+
+.new-user-btn {
+    padding: 10px 20px;
+    background-color: #ffffff;
+    color: #004080;
+    border: 2px solid #004080;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.new-user-btn:hover {
+    background-color: #004080;
+    color: white;
+}
+
+    </style>
+</head>
+<body>
+<div class="header">
+    <button class="new-user-btn" onclick="window.location.href='/public/signUp'">➕ New User</button>
+</div>
+<form action="/login" method="post">
+    <div class="card">
+        <h2>Hi, Welcome back 🎉</h2>
+        <label for="username"> User_Name : </label>
+        <input type="text" name="username" placeholder="username" required>
+        <label for="password"> Password   : </label>
+        <input type="password" name="password" required>
+        <label for="roll">Role : </label>
+        <select id="roll" name="roll" required>
+            <option>ADMIN</option>
+            <option>USER</option>
+        </select>
+        <div class="checkbox-container">
+            <input type="checkbox" id="robotCheck" name="robotCheck" required>
+            <label for="robotCheck">The details are correct as of my user credentials</label>
+        </div>
+
+        <button type="submit">Submit</button>
+    </div>
+    <script>
+        const messageDiv = document.getElementById("message");
+if (messageDiv) {
+  const params = new URLSearchParams(window.location.search);
+  if (params.has("error")) {
+    messageDiv.innerHTML = '<div class="message error">❌ Invalid username, password or role.</div>';
+  } else if (params.has("logout")) {
+    messageDiv.innerHTML = '<div class="message logout">✅ Successfully logged out!</div>';
+  }
+}
+    </script>
+</body>
+</html>

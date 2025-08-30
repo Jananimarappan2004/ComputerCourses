@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enrolled Students</title>
+    <style>
+        body{
+    font-family:'Times New Roman', Times, serif;
+    font-weight: 300;
+    background-image: url("/image/EducationImg.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    font-style:normal;
+    text-align: center;
+}
+    </style>
+</head>
+
+<body>
+    <center>
+        <h1 style="color: white"> Students Enrolled List 👇 </h1>
+    </center>
+    <table align="center" border="1" cellspacing=10 cellpadding=15
+        style="border-color: blue;
+        border-collapse: collapse;
+        border-width: 6px; margin-top: 100px;
+         background-color: rgb(135, 235, 228);">
+        <thead>
+            <tr>
+                <th width="160px">Student_Name </th>
+                <th width="180px">Student e-mail id</th>
+                <th width="180px">Course Id</th>
+                <th width="200px">Enrolled Course </th>
+            </tr>
+        </thead>
+        <tbody align="center" id="studentsTable" style="background-color: deepskyblue;"></tbody>
+    </table>
+    <script>
+        window.onload = function () {
+            showStudents();
+        };
+        function showStudents(){
+    fetch("http://localhost:8080/admin/courses/studentsEnrolled")
+    .then((response) =>  response.json())
+    .then((courses) => {
+        const dataTable = document.getElementById("studentsTable")
+
+        courses.forEach(student => {
+            var row =`<tr>
+                      <td>${student.name}</td>
+                      <td>${student.email}</td>
+                      <td>${student.courseId}</td>
+                      <td>${student.courseEnrolled}</td>
+                      </tr>
+                      `
+                      dataTable.innerHTML+=row;
+        });
+    })
+    .catch(error => {
+        console.error("Error loading students:", error);
+        dataTable.innerHTML = `<tr><td colspan="3">Failed to load data</td></tr>`;
+    });
+        }
+    </script>
+</body>
+
+</html>
