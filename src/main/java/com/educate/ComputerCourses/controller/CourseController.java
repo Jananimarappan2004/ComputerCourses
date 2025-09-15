@@ -32,7 +32,7 @@ public class CourseController {
     public List<Course> getCourseById(@PathVariable String courseId){
       return courseService.getCourseById(courseId);
     }
-    @GetMapping("/user/courseEnrolled/{email}")
+    @GetMapping("/individualcourses/{email}")
     public List<CourseRegistry> getCourseRegistryByEmail(@PathVariable String email){
         return courseRegistryService.getCourseEnrolledByEmail(email);
     }

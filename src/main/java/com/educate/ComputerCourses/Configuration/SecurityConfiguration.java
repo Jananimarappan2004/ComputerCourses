@@ -30,7 +30,7 @@ public class SecurityConfiguration {
         // and session is stateless
        return http.csrf(csrf -> csrf.disable())
             .authorizeHttpRequests(request -> request
-                    .requestMatchers("/signin", "/mainindex", "/css/**", "/js/**","/error", "/images/**", "/public/**").permitAll()
+                    .requestMatchers("/signin", "/index", "/css/**", "/js/**","/error", "/images/**", "/public/**").permitAll()
                     .requestMatchers("/admin/**").hasRole("ADMIN")
                     .requestMatchers("/user/**").hasAnyRole("USER", "ADMIN")
                     .anyRequest().authenticated())

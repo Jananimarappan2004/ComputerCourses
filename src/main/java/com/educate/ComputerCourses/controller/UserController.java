@@ -16,6 +16,10 @@ public class UserController {
     public String registerCourse() {
         return "register"; // corresponds to register.html
     }
+    @GetMapping("/user/enrolled")
+    public String showEnrolledPage() {
+        return "individualcourses"; // loads individualcourses.html
+    }
 
 
 }

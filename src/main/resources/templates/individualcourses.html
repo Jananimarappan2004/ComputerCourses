@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Enrolled Courses</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-image: url("/image/EducationImg.jpg");
+            background-repeat: no-repeat;
+            background-size: cover;
+            text-align: center;
+            color: white;
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 10px;
+            font-size: 16px;
+        }
+
+        table {
+            margin: 50px auto;
+            border-collapse: collapse;
+            background-color: rgba(255, 255, 255, 0.9);
+            color: black;
+        }
+
+        th, td {
+            padding: 12px 20px;
+            border: 2px solid #0077b6;
+        }
+
+        th {
+            background-color: #00b4d8;
+        }
+
+        #studentsTable {
+            background-color: #caf0f8;
+        }
+    </style>
+</head>
+<body>
+<h1>🎓 View Your Enrolled Courses</h1>
+<input type="email" id="emailInput" placeholder="Enter your email">
+<button onclick="showStudents()">Show My Courses</button>
+
+<table>
+    <thead>
+    <tr>
+        <th>Student Name</th>
+        <th>Email</th>
+        <th>Course ID</th>
+        <th>Course Name</th>
+    </tr>
+    </thead>
+    <tbody id="studentsTable"></tbody>
+</table>
+
+<script>
+    function showStudents() {
+        const email = document.getElementById("emailInput").value.trim();
+        const dataTable = document.getElementById("studentsTable");
+        dataTable.innerHTML = ""; // Clear previous results
+
+        if (!email) {
+            alert("Please enter a valid email.");
+            return;
+        }
+
+        fetch(`http://localhost:8080/individualcourses/${email}`)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Network response was not ok");
+                }
+                return response.json();
+            })
+            .then(courses => {
+                if (!courses || courses.length === 0) {
+                    dataTable.innerHTML = `<tr><td colspan="4">No courses found for this email.</td></tr>`;
+                    return;
+                }
+
+                courses.forEach(course => {
+                    const row = `<tr>
+                        <td>${course.name}</td>
+                        <td>${course.email}</td>
+                        <td>${course.courseId}</td>
+                        <td>${course.courseEnrolled}</td>
+                    </tr>`;
+                    dataTable.innerHTML += row;
+                });
+            })
+            .catch(error => {
+                console.error("Fetch error:", error);
+                dataTable.innerHTML = `<tr><td colspan="4">Failed to load data.</td></tr>`;
+            });
+    }
+
+    window.onload = function () {
+        document.getElementById("emailInput").focus();
+    };
+</script>
+</body>
+</html>
