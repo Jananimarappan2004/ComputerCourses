@@ -18,7 +18,7 @@ public class PublicController {
     UserDetailsRepository userDetailsRepository;
     @GetMapping("/public/mainPage")
     public String showMainPage(){
-        return "mainindex";
+        return "index";
     }
     @GetMapping("/public/signIn")
     public String getsignIn(){
